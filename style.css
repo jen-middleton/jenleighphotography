@@ -180,3 +180,6 @@
   .gal{grid-auto-flow:dense}
   /* Families tile: show room under the kids' feet on desktop (Jen 2026-11-30); phones keep the default crop so heads stay in */
   @media(min-width:821px){.pf-tile img.pf-low{object-position:center 80%}}
+  /* Portraits tile: bottom of the photo in view, extra sky trimmed (Jen 2026-11-30); phones crop wider so keep the face in */
+  .pf-tile img.pf-bottom{object-position:center 32%}
+  @media(min-width:821px){.pf-tile img.pf-bottom{object-position:center 100%}}
