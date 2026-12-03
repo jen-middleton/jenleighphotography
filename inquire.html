@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -84,12 +84,9 @@
     <div class="row2">
       <div><label for="date">Preferred date</label><input id="date" type="date" name="date"></div>
       <div><label for="time">Preferred time</label>
-        <select id="time" name="preferred_time" required>
-          <option>Weekday evening (golden hour)</option>
-          <option>Weekend evening (golden hour)</option>
-          <option>Weekend morning (golden hour)</option>
-          <option>Not sure yet, I'm flexible</option>
-        </select>
+        <input id="time" type="time" required>
+        <input type="hidden" name="preferred_time" id="time_value">
+        <label class="flex-check"><input type="checkbox" id="time_flex"> I'm flexible</label>
       </div>
     </div>
     <div><label for="package">What are you interested in?</label>
@@ -229,7 +226,18 @@
   // Stamp the email subject with the date and time the inquiry was sent (Denver time)
   var inqForm = document.querySelector('.inquire-form');
   if (inqForm) {
+    // Preferred time: an exact time or "I'm flexible" (Jen 2026-12-03); sent as readable text
+    var tIn = document.getElementById('time'), tFlex = document.getElementById('time_flex'), tVal = document.getElementById('time_value');
+    function syncTime() {
+      tIn.disabled = tFlex.checked; tIn.required = !tFlex.checked;
+      if (tFlex.checked) { tVal.value = "Flexible"; return; }
+      var m = /^(\d{1,2}):(\d{2})/.exec(tIn.value || '');
+      if (!m) { tVal.value = ''; return; }
+      var h = +m[1]; tVal.value = ((h + 11) % 12 + 1) + ':' + m[2] + (h < 12 ? ' AM' : ' PM');
+    }
+    if (tIn && tFlex && tVal) { tIn.addEventListener('input', syncTime); tFlex.addEventListener('change', syncTime); syncTime(); }
     inqForm.addEventListener('submit', function () {
+      if (tIn && tFlex && tVal) syncTime();
       var subj = document.getElementById('subjectField');
       if (!subj) return;
       var stamp;

@@ -193,3 +193,6 @@
   .rv figcaption{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
   .rv figcaption span{display:block;margin-top:4px;color:var(--muted);letter-spacing:.14em}
   @media (max-width:720px){.rv-grid{grid-template-columns:1fr;gap:18px}.rv{padding:26px 22px 22px}.rv blockquote{font-size:1.18rem}}
+  .inquire-form .flex-check{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:.72rem;letter-spacing:.14em;color:var(--muted);cursor:pointer;text-transform:uppercase}
+  .inquire-form .flex-check input{width:auto;margin:0;accent-color:var(--accent)}
+  .inquire-form input[type=time]:disabled{opacity:.35}
