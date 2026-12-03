@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /thanks.html
+Disallow: /wedding-guide.pdf
 
 Sitemap: https://jenleighphotography.com/sitemap.xml
