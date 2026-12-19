@@ -83,7 +83,7 @@
     <h2>Tagging</h2>
     <label class="choice"><input type="radio" name="tagging" value="Please tag me" id="tag_yes"><span>Please tag me</span></label>
     <label class="choice"><input type="radio" name="tagging" value="Please do not tag me" id="tag_no"><span>Please do not tag me</span></label>
-    <div style="margin-top:10px"><label for="instagram">Instagram handle (optional)</label><input id="instagram" type="text" name="instagram" placeholder="@yourname" autocapitalize="off"></div>
+    <div style="margin-top:10px"><label for="instagram" id="instaLbl">Instagram handle (optional)</label><input id="instagram" type="text" name="instagram" placeholder="@yourname" autocapitalize="off"></div>
 
     <h2>Signers</h2>
     <p class="note" style="margin:0 0 12px">Each adult in the photos signs. Type your full name as your signature. By signing, I confirm I am at least 18, have read this release, and agree to the choices checked above. More than two adults: send the extra people this same link.</p>
@@ -140,6 +140,7 @@
     var err = document.getElementById('err'), msg = '';
     if (!val('session_date')) msg = 'Please add the session date.';
     else if (!picked().length && !priv.checked) msg = 'Please check at least one use, or No.';
+    else if (!priv.checked && document.getElementById('tag_yes').checked && !val('instagram').replace(/[@\s]/g, '')) msg = 'Please add your Instagram handle so I can tag you.';
     else if (!val('signer1_name')) msg = 'Signer 1: please type your full name.';
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) msg = 'Please add a valid email.';
     else if (!document.getElementById('esign').checked) msg = 'Please check the box agreeing to sign online.';
@@ -198,6 +199,12 @@
     document.querySelectorAll('form').forEach(function (f) { delete f.dataset.plain; });
   });
   document.querySelectorAll('form button[type=submit]').forEach(function (b) { b.dataset.label = b.textContent; });
+</script>
+<script>
+// Jen 2026-12-18: tagging needs a handle
+['tag_yes','tag_no'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () {
+  document.getElementById('instaLbl').textContent = document.getElementById('tag_yes').checked ? 'Instagram handle (needed so I can tag you)' : 'Instagram handle (optional)';
+}); });
 </script>
 </body>
 </html>
