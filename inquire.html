@@ -265,7 +265,6 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
         .then(function (res) {
           if (res.ok) {
-            try { sessionStorage.setItem('jl_pkg', document.getElementById('package').value); } catch (x) {}
             location.href = '/thanks'; return;
           }
           var j = res.j || {};
