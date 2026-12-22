@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /thanks.html
-Disallow: /glow/
 Disallow: /wedding-guide.pdf
 Disallow: /elopement-guide.pdf
 
