@@ -94,6 +94,8 @@
         <option>Not sure yet, help me choose</option>
         <option data-base="175">Photo Session &middot; 30 Minutes ($175)</option>
         <option data-base="325">Photo Session &middot; 1 Hour ($325)</option>
+        <option data-base="225" data-senior="1">Senior Mini &middot; 30 Minutes ($225)</option>
+        <option data-base="425" data-senior="1">Senior Session &middot; 1 Hour ($425)</option>
         <option>Elopement or Micro Wedding (from $800)</option>
         <option>Wedding (from $2,400)</option>
       </select>
@@ -105,12 +107,12 @@
         <option>Family</option>
         <option>Couples</option>
         <option>Engagement</option>
-        <option>Senior</option>
         <option>Individual</option>
         <option>Maternity</option>
         <option>Something else</option>
       </select>
     </div>
+    <input type="hidden" id="seniorKind" name="session_kind" value="Senior" disabled>
     <div id="peopleRow" hidden><label for="people">How many people in the photos?</label>
       <input id="people" type="number" name="people" min="1" max="30" value="1" inputmode="numeric">
       <p class="form-note" id="peopleNote">Up to 4 people are included. Each additional person is $25.</p>
@@ -163,18 +165,21 @@
   function updPeople() {
     var opt = pkg.options[pkg.selectedIndex], base = opt && opt.getAttribute('data-base');
     var row = document.getElementById('peopleRow'), note = document.getElementById('peopleNote'), est = document.getElementById('estTotal');
-    row.hidden = !base; ppl.disabled = !base; est.disabled = !base;
+    // Senior packages (Jen 2026-12-29): no kind or people questions, sent as session kind Senior
+    var senior = !!(opt && opt.getAttribute('data-senior'));
+    document.getElementById('seniorKind').disabled = !senior;
+    row.hidden = !base || senior; ppl.disabled = !base || senior; est.disabled = !base;
     // Photo sessions: what kind (Jen 2026-11-10, one price for every kind of portrait session)
     var kr = document.getElementById('kindRow'), kd = document.getElementById('kind');
-    kr.hidden = !base; kd.disabled = !base; kd.required = !!base;
+    kr.hidden = !base || senior; kd.disabled = !base || senior; kd.required = !!base && !senior;
     var two = /^(Couples|Engagement)$/.test(kd.value);
     if (two && !ppl.dataset.touched) ppl.value = 2;
     var n = Math.max(1, parseInt(ppl.value, 10) || 1);
     // More than one person: ask the ages of any kids (Jen 2026-11-09); not for couples
-    var kids = !!base && n > 1 && !two;
+    var kids = !!base && !senior && n > 1 && !two;
     document.getElementById('kidsRow').hidden = !kids; document.getElementById('kidsAges').disabled = !kids;
     if (!base) return;
-    var extra = Math.max(0, n - 4) * 25, travel = document.getElementById('travelFee').value === '$50' ? 50 : 0, total = +base + extra + travel;
+    var extra = senior ? 0 : Math.max(0, n - 4) * 25, travel = document.getElementById('travelFee').value === '$50' ? 50 : 0, total = +base + extra + travel;
     var parts = ['$' + base + ' session'];
     if (extra) parts.push('$' + extra + ' for ' + (n - 4) + ' extra ' + (n - 4 === 1 ? 'person' : 'people'));
     if (travel) parts.push('$50 travel');
